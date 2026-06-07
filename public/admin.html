@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Controle de Presença</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script>
+
+if (
+    localStorage.getItem("logado")
+    !== "sim"
+) {
+    window.location.href =
+        "/login.html";
+}
+
+</script>
+
+<div class="container">
+
+<h1>Controle de Presença</h1>
+<div class="relogio" id="relogio">
+00:00:00
+<button onclick="logout()">
+Sair
+</button>
+</div>
+<div class="stats">
+
+    <div class="stat">
+        <h3>Membros</h3>
+        <span id="totalMembros">0</span>
+    </div>
+
+    <div class="stat">
+        <h3>Avisos</h3>
+        <span id="totalAvisos">0</span>
+    </div>
+
+    <div class="stat">
+        <h3>Multas</h3>
+        <span id="totalMultas">0</span>
+    </div>
+
+</div>
+<div class="card">
+    <h2>⚙️ Painel Admin</h2>
+
+    <input id="nome" placeholder="Nome">
+
+    <select id="turno">
+    <option value="Madrugada">Madrugada</option>
+    <option value="Manha">Manha</option>
+    <option value="Tarde">Tarde</option>
+    <option value="Noite">Noite</option>
+</select>
+
+    <button onclick="adicionarPessoa()">
+        Adicionar
+    </button>
+</div>
+
+<div class="card">
+<h2>🌙 Madrugada</h2>
+<ul id="listaMadrugada"></ul>
+</div>
+
+<div class="card">
+<h2>☀️ Manhã</h2>
+<ul id="listaManha"></ul>
+</div>
+
+<div class="card">
+
+<h2>Multas</h2>
+
+<input id="multaNome" placeholder="Nome">
+
+<input id="multaMotivo" placeholder="Motivo">
+
+<input id="multaValor" placeholder="Valor">
+
+<button onclick="adicionarMulta()">
+Adicionar Multa
+</button>
+
+<ul id="listaMultas"></ul>
+
+</div>
+<h2>Avisos</h2>
+
+<input id="avisoTexto" placeholder="Digite um aviso">
+
+<button onclick="adicionarAviso()">
+Adicionar Aviso
+</button>
+
+<ul id="listaAvisos"></ul>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

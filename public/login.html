@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h2>Login Administrativo</h2>
+
+        <input id="usuario" placeholder="Usuário">
+
+        <input id="senha" type="password" placeholder="Senha">
+
+        <button onclick="fazerLogin()">
+            Entrar
+        </button>
+
+        <p id="erro"></p>
+
+    </div>
+
+</div>
+
+<script>
+
+function fazerLogin() {
+
+    const usuario =
+        document.getElementById("usuario").value;
+
+    const senha =
+        document.getElementById("senha").value;
+
+    if (
+        usuario === "hardy" &&
+        senha === "hardyzera10#"
+    ) {
+
+        localStorage.setItem(
+            "logado",
+            "sim"
+        );
+
+        window.location.href = "/";
+
+    } else {
+
+        document.getElementById("erro")
+            .innerText =
+            "Usuário ou senha incorretos";
+    }
+}
+
+</script>
+
+</body>
+</html>
